@@ -100,9 +100,9 @@ def simulate_mrf(dictionary: dict,
             dw_spins = dw_spins / (options['scanner']['b0'] * options['scanner']['gamma'] )
             m_outs = []
             for dw_spin in dw_spins:
-                options['scanner']['b0_inhom'] = dw_spin
-                sim_params.set_scanner(**options['scanner'])
+                sp.SetScannerB0Inhom(base_b0_inhom + dw_spin)   # write to the C++ object the engine reads
                 m_outs.append(sf.RunSimulation())
+            sp.SetScannerB0Inhom(base_b0_inhom)                 # restore, so no leak into the next entry
             m_out = np.mean(m_outs, axis=0)
         else:
             m_out = sf.RunSimulation()
