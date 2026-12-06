@@ -98,6 +98,7 @@ def simulate_mrf(dictionary: dict,
                 r2_dash = 1/options['isochromats']['t2star'] - sim_params.params_dict['water_pool']['r2'][i]
             dw_spins = r2_dash * np.tan(np.pi * .9 * np.linspace(-0.5, 0.5, n_isochromats))
             dw_spins = dw_spins / (options['scanner']['b0'] * options['scanner']['gamma'] )
+            base_b0_inhom = sp.GetScannerB0Inhom()
             m_outs = []
             for dw_spin in dw_spins:
                 sp.SetScannerB0Inhom(base_b0_inhom + dw_spin)   # write to the C++ object the engine reads
